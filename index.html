@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=yes">
+  <title>Fratelli Pazzi - Auténtica Pizzería Napolitana en Madrid</title>
+  <meta name="description" content="Fratelli Pazzi: auténtica pizzería napolitana en Madrid. Pizzas artesanas con ingredientes de calidad.">
+  <meta name="keywords" content="pizzería, pizza napolitana, Madrid, comida a domicilio, ofertas">
+  <meta property="og:title" content="Fratelli Pazzi - Auténtica Pizzería Napolitana">
+  <meta property="og:description" content="Descubre nuestra carta de pizzas napolitanas y ofertas especiales. Pide online o visítanos en Madrid.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap">
+  
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body>
+  <!-- FULLSCREEN LOADER -->
+  <div class="fullscreen-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="logo-loader">
+        <img src="images/logo-fratelli-pazzi.png" alt="Fratelli Pazzi" loading="eager">
+      </div>
+      <div class="loading-dots">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES -->
+  <div class="notification-container" id="notificationContainer"></div>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+      <div class="confirmation-icon" id="confirmationIcon">🍕</div>
+      <h3 class="confirmation-title" id="confirmationTitle">¿Estás seguro?</h3>
+      <p class="confirmation-message" id="confirmationMessage">Esta acción no se puede deshacer.</p>
+      <div style="display: flex; gap: var(--space-md); justify-content: center; margin-top: var(--space-xl);">
+        <button class="btn btn-outline" id="confirmationCancel">Cancelar</button>
+        <button class="btn btn-primary" id="confirmationConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER FLOTANTE -->
+  <div class="header-container" id="headerContainer">
+    <header>
+      <!-- LAYOUT DESKTOP - UNA LÍNEA -->
+      <div class="header-desktop-layout">
+        <a href="#" class="logo">
+          <img src="images/logo-fratelli-pazzi.png" alt="Fratelli Pazzi - Auténtica Pizzería Napolitana" loading="eager">
+        </a>
+        
+        <nav class="nav-main" id="mainNavigation">
+          <a href="#ofertas">Ofertas</a>
+          <a href="#nuestras-pizzas">Pizzas</a>
+          <a href="#calzones">Calzones</a>
+          <a href="pedido.html">Pedido</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        
+        <div class="user-menu" id="userMenu">
+          <!-- Se llenará dinámicamente -->
+        </div>
+      </div>
+
+      <!-- LAYOUT MÓVIL - DOS LÍNEAS -->
+      <div class="header-mobile-layout">
+        <!-- Primera línea: Logo + User Menu -->
+        <div class="header-top-line">
+          <a href="#" class="logo">
+            <img src="images/logo-fratelli-pazzi.png" alt="Fratelli Pazzi - Auténtica Pizzería Napolitana" loading="eager">
+          </a>
+          <div class="user-menu" id="userMenuMobile">
+            <!-- Se llenará dinámicamente -->
+          </div>
+        </div>
+        
+        <!-- Segunda línea: Navegación -->
+        <div class="header-nav-line">
+          <nav class="nav-main" id="mainNavigationMobile">
+            <a href="#ofertas">Ofertas</a>
+            <a href="#nuestras-pizzas">Pizzas</a>
+            <a href="#calzones">Calzones</a>
+            <a href="pedido.html">Pedido</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">
+        <span>🏆</span>
+        <span>Auténtica receta napolitana</span>
+      </div>
+      <h1 class="hero-title">Pizza Italiana<br>Como en Nápoles</h1>
+      <p class="hero-subtitle">
+        Ingredientes premium importados de Italia, masa fermentada 48 horas y horno de piedra a 450°C. 
+        La experiencia napolitana más auténtica en Madrid.
+      </p>
+      <div class="hero-cta">
+        <a href="pedido.html" class="btn btn-primary">
+          Hacer Pedido
+        </a>
+        <a href="#nuestras-pizzas" class="btn btn-outline">
+          Ver Menú
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER DE OFERTAS -->
+  <section class="offers-section" id="ofertas">
+    <div class="section-header">
+      <h2 class="section-title">🔥 Ofertas Especiales</h2>
+      <p class="section-subtitle">
+        Descubre nuestras promociones exclusivas y ahorra en tus pizzas favoritas
+      </p>
+    </div>
+    <div class="offers-container">
+      <div class="offers-slider">
+        <div class="slider-wrapper">
+          <img src="images/oferta1.png" alt="Oferta especial 1 - Fratelli Pazzi" loading="lazy">
+          <img src="images/oferta2.png" alt="Oferta especial 2 - Fratelli Pazzi" loading="lazy">
+          <img src="images/oferta3.png" alt="Oferta especial 3 - Fratelli Pazzi" loading="lazy">
+          <img src="images/oferta4.png" alt="Oferta especial 4 - Fratelli Pazzi" loading="lazy">
+        </div>
+        <div class="slider-controls">
+          <button onclick="moveSlider(-1)" aria-label="Oferta anterior">‹</button>
+          <button onclick="moveSlider(1)" aria-label="Siguiente oferta">›</button>
+        </div>
+        <div class="slider-dots">
+          <span onclick="moveSliderTo(0)" class="active" aria-label="Ir a oferta 1"></span>
+          <span onclick="moveSliderTo(1)" aria-label="Ir a oferta 2"></span>
+          <span onclick="moveSliderTo(2)" aria-label="Ir a oferta 3"></span>
+          <span onclick="moveSliderTo(3)" aria-label="Ir a oferta 4"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE AUTENTICACIÓN -->
+  <section class="auth-section fade-in" id="authSection" style="display: none;">
+    <div class="section-inner">
+      <div class="section-header">
+        <div style="font-size: 3rem; margin-bottom: var(--space-lg);">🍕</div>
+        <h2 class="section-title">¡Únete a la Famiglia!</h2>
+        <p class="section-subtitle">
+          Crea tu cuenta para acumular puntos, conseguir pizzas gratis y disfrutar de ofertas exclusivas
+        </p>
+      </div>
+      
+      <div class="auth-grid">
+        <div class="auth-card" onclick="FratelliPazzi.showRegisterForm()">
+          <div class="auth-card-content">
+            <span class="auth-icon">✨</span>
+            <div class="auth-text">
+              <h3>Crear Cuenta Gratis</h3>
+              <p>¡Empieza a acumular puntos!</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="auth-card" onclick="FratelliPazzi.showLoginForm()">
+          <div class="auth-card-content">
+            <span class="auth-icon">🔐</span>
+            <div class="auth-text">
+              <h3>Ya tengo cuenta</h3>
+              <p>Iniciar sesión</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-benefits">
+        <div class="benefit-item">
+          <span style="color: var(--gold);">🎁</span>
+          <span>Pizza gratis cada 1000 puntos</span>
+        </div>
+        <div class="benefit-item">
+          <span style="color: var(--gold);">⚡</span>
+          <span>Checkout rápido</span>
+        </div>
+        <div class="benefit-item">
+          <span style="color: var(--gold);">🔔</span>
+          <span>Ofertas exclusivas</span>
+        </div>
+      </div>
+      
+      <div style="font-size: 0.85rem; color: rgba(251, 244, 232, 0.5); font-style: italic; margin-top: var(--space-lg);">
+        +300 clientes ya disfrutan de nuestros beneficios
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL DE USUARIO -->
+  <section class="auth-section fade-in" id="profileSection" style="display: none;">
+    <div class="section-inner">
+      <div style="display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-xxl); flex-wrap: wrap; gap: var(--space-lg); text-align: center;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-lg);">
+          <div style="width: 80px; height: 80px; background: var(--gradient-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--rich-black);" id="profileAvatar">
+            <!-- Se llenará dinámicamente -->
+          </div>
+          <div style="text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--cream); margin-bottom: 4px;" id="profileGreeting">¡Hola Usuario!</h2>
+            <p style="color: rgba(251, 244, 232, 0.7);" id="profileStatus">Miembro de la Famiglia Fratelli</p>
+          </div>
+          <button class="btn btn-outline" onclick="FratelliPazzi.logout()">
+            👋 Cerrar Sesión
+          </button>
+        </div>
+      </div>
+      
+      <div class="grid grid-3" style="margin-bottom: var(--space-xxl);">
+        <div class="card card-clickable" onclick="FratelliPazzi.navigateToPoints()">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: var(--space-md);">⭐</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: var(--space-xs);" id="userPoints">0</div>
+            <div style="color: rgba(251, 244, 232, 0.7);">Puntos</div>
+            <div style="font-size: 0.75rem; color: var(--gold); margin-top: var(--space-xs); opacity: 0.8;">
+              ¡Haz clic para ver más!
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: var(--space-md);">🍕</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: var(--space-xs);" id="userOrders">0</div>
+            <div style="color: rgba(251, 244, 232, 0.7);">Pedidos</div>
+          </div>
+        </div>
+        
+        <div class="card card-clickable" onclick="FratelliPazzi.navigateToPoints()">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: var(--space-md);">🎁</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: var(--space-xs);" id="freeRewards">0</div>
+            <div style="color: rgba(251, 244, 232, 0.7);">Pizzas Gratis</div>
+            <div style="font-size: 0.75rem; color: var(--gold); margin-top: var(--space-xs); opacity: 0.8;">
+              ¡Haz clic para canjear!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿POR QUÉ FRATELLI PAZZI? -->
+  <section class="section fade-in">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">¿Por qué elegir Fratelli Pazzi?</h2>
+        <p class="section-subtitle">La experiencia italiana más auténtica en Madrid</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--space-lg);">👨‍🍳</div>
+            <h3 class="card-title">Maestros Pizzaiolos</h3>
+            <p class="card-description">
+              Hechas aquí, para ti<br>
+              <span style="color: var(--gold); font-weight: 600;">Técnica tradicional</span>
+            </p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--space-lg);">⭐</div>
+            <h3 class="card-title">+300 Clientes</h3>
+            <p class="card-description">
+              Satisfechos en Las Rozas<br>
+              <span style="color: var(--gold); font-weight: 600;">4.8/5 estrellas en Google</span>
+            </p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--space-lg);">🛡️</div>
+            <h3 class="card-title">Garantía Total</h3>
+            <p class="card-description">
+              Calidad garantizada<br>
+              <span style="color: var(--gold); font-weight: 600;">100% satisfacción</span>
+            </p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-content" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--space-lg);">🔥</div>
+            <h3 class="card-title">Horno de Piedra</h3>
+            <p class="card-description">
+              Cocción a 450°C tradicional<br>
+              <span style="color: var(--gold); font-weight: 600;">Sabor auténtico napolitano</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIZZAS MÁS PEDIDAS -->
+  <section class="auth-section fade-in">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Las Favoritas de Nuestros Clientes</h2>
+        <p class="section-subtitle">Las pizzas más pedidas en Las Rozas. ¡Descubre por qué son las preferidas!</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" style="position: relative;">
+          <div style="position: absolute; top: var(--space-md); right: var(--space-md); background: linear-gradient(135deg, #d62828 0%, #f72c2c 100%); color: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 700; z-index: 3;">
+            🔥 MÁS VENDIDA
+          </div>
+          <img src="images/Margarita.png" alt="Pizza Margarita" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Margarita Clásica</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte y albahaca fresca. La pizza más clásica y auténtica.</p>
+            <div class="card-price">10€</div>
+            <button class="btn btn-primary" onclick="window.location.href='pedido.html'" style="width: 100%;">
+              PEDIR AHORA
+            </button>
+          </div>
+        </div>
+        
+        <div class="card" style="position: relative;">
+         <div style="position: absolute; top: var(--space-md); right: var(--space-md); background: var(--gradient-sage); color: white; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 700; z-index: 3;">
+            👑 PREMIUM
+          </div>
+          <img src="images/LeonardoDaVinci.png" alt="Pizza Leonardo Da Vinci" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Leonardo Da Vinci</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, salmón ahumado, queso philadelphia y rúcula fresca.</p>
+            <div class="card-price">14€</div>
+            <button class="btn btn-primary" onclick="window.location.href='pedido.html'" style="width: 100%;">
+              PEDIR AHORA
+            </button>
+          </div>
+        </div>
+        
+        <div class="card" style="position: relative;">
+          <div style="position: absolute; top: var(--space-md); right: var(--space-md); background: var(--gradient-gold); color: var(--rich-black); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 700; z-index: 3;">
+            ⭐ TOP 3
+          </div>
+          <img src="images/Quatro formaggi.png" alt="Pizza Cuatro Formaggi" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Cuatro Formaggi</h3>
+            <p class="card-description">Fior di latte, pecorino romano, gorgonzola DOP y grana padano. Un festival de sabores.</p>
+            <div class="card-price">12€</div>
+            <button class="btn btn-primary" onclick="window.location.href='pedido.html'" style="width: 100%;">
+              PEDIR AHORA
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section fade-in">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Reseñas reales de Google My Business</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">M</div>
+            <div>
+              <div class="testimonial-info">
+                <h4>Miguel Rafael</h4>
+                <div class="testimonial-date">Hace 2 meses</div>
+              </div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            Fui con unos amigos para probar y nos encantó las 6 pizzas distintas que pedimos. Riquísimas y la atención un lujo. Repetiremos ❤️
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">E</div>
+            <div>
+              <div class="testimonial-info">
+                <h4>Elena Salgueiro</h4>
+                <div class="testimonial-date">Hace 3 meses</div>
+              </div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            No somos sus colegas, somos vecinos de la zona. Es la segunda vez que pedimos y no será la última. RIQUÍSIMA. Todo lo que uno espera de una pizza. 😋😋😋
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-info">
+                <h4>Antonio Sánchez</h4>
+                <div class="testimonial-date">Hace 3 meses</div>
+              </div>
+              <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <p class="testimonial-text">
+            Pizzas super buenas y muy buen precio, encima los chicos que la llevan son muy majos y rápidos. Volveré, increíble experiencia…
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center; margin-top: var(--space-xxl); max-width: 600px;">
+        <div class="card-content">
+          <div style="font-size: 3rem; font-weight: 700; color: var(--gold); margin-bottom: var(--space-md);">4.8 ⭐</div>
+          <p style="font-size: 1.125rem; margin-bottom: var(--space-lg);">Basado en <strong>44 reseñas</strong> de Google</p>
+          <a href="https://g.co/kgs/DzYRGju" target="_blank" class="btn btn-outline">
+            Ver todas las reseñas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRAS PIZZAS -->
+  <section class="auth-section fade-in" id="nuestras-pizzas">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">🍕 Nuestras Pizzas</h2>
+        <p class="section-subtitle">
+          Elaboradas con ingredientes frescos importados directamente de Italia. Masa fermentada 48 horas y cocidas en horno de piedra.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <img src="images/Margarita.png" alt="Pizza Margarita" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Margarita</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte y albahaca fresca. La pizza más clásica y auténtica.</p>
+            <div class="card-price">10€</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/Bufala.png" alt="Pizza Bufala" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Bufala</h3>
+            <p class="card-description">Tomate San Marzano, mozzarella di bufala, tomate natural, jamón serrano y albahaca fresca.</p>
+            <div class="card-price">14€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Peperonni.png" alt="Pizza Diavola" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Diavola</h3>
+            <p class="card-description">Tomate San Marzano y pepperoni picante. Con estilo italiano.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Vegetariana.png" alt="Pizza Vegetariana" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Vegetariana</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, cebolla, champiñón, tomate natural y aceitunas negras.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/Prosciutto.png" alt="Pizza Prosciutto" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Prosciutto</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte y jamón cocido de primera calidad.</p>
+            <div class="card-price">12€</div>
+          </div>
+			
+        </div>
+		  <div class="card">
+          <img src="images/Porchetta.png" alt="Pizza Porchetta" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Porchetta</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte y jugoso bacon.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Quatro formaggi.png" alt="Pizza Cuatro Formaggi" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Cuatro Formaggi</h3>
+            <p class="card-description">Fior di latte, pecorino, gorgonzola DOP y grana padano. Un festival de sabores.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Capriciossa.png" alt="Pizza Capricciosa" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Capricciosa</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, champiñones, jamón cocido, aceitunas y alcachofa.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/LeonardoDaVinci.png" alt="Pizza Leonardo Da Vinci" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Leonardo Da Vinci</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, jamón serrano , queso Grana Padano y rúcula fresca.</p>
+            <div class="card-price">14€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/SalchichaFriarielli.png" alt="Pizza Salchicha y Friarielli" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Salchicha y Friarielli</h3>
+            <p class="card-description">Fior di latte, salchicha italiana y friarielli napolitanos.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/IlPadrino.png" alt="Pizza Il Padrino" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Il Padrino</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, jamón serrano, tomate natural, burrata fresca y aceite de trufa. Una pizza digna del padrino.</p>
+            <div class="card-price">15€</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALZONES -->
+  <section class="section fade-in" id="calzones">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">🥟 Calzones</h2>
+        <p class="section-subtitle">
+          Nuestros calzones están rellenos de los mejores ingredientes y horneados hasta conseguir una textura perfecta.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <img src="images/Calzone Traditionale.png" alt="Calzone Tradizionale" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Calzone Tradizionale</h3>
+            <p class="card-description">San Marzano, fior di latte y jamón cocido. El calzone más tradicional.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Calzone Pepperoni.png" alt="Calzone Pepperoni" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Calzone Pepperoni</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, prosciutto y peperonni.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <img src="images/Calzone Vegetariano.png" alt="Calzone Vegetariano" class="card-image" loading="lazy">
+          <div class="card-content">
+            <h3 class="card-title">Calzone Vegetariano</h3>
+            <p class="card-description">Tomate San Marzano, fior di latte, champiñones, tomate natural, aceitunas y cebolla.</p>
+            <div class="card-price">12€</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PRINCIPAL -->
+  <section class="auth-section fade-in">
+    <div class="section-inner">
+      <div style="text-align: center;">
+        <h2 class="section-title">¿Tienes hambre?</h2>
+        <p class="section-subtitle">
+          Haz tu pedido online desde nuestra plataforma segura y recíbelo caliente en casa.
+        </p>
+        <a href="pedido.html" class="btn btn-primary" style="font-size: 1.125rem; padding: var(--space-lg) var(--space-xxl);">
+          Haz tu pedido ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section fade-in" id="contacto">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">📍 Contacto</h2>
+        <p class="section-subtitle">Estamos aquí para atenderte. ¡Contáctanos!</p>
+      </div>
+      
+      <div class="card" style="max-width: 800px;">
+        <div class="card-content" style="text-align: center;">
+          <div style="display: flex; flex-direction: column; gap: var(--space-lg); font-size: 1.125rem; line-height: 1.6; margin-top: var(--space-xl); align-items: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm);">
+              <span style="color: var(--gold); font-size: 1.5rem;">📍</span>
+              <span style="text-align: center;">Avenida de Atenas 3, 28290 Las Rozas (Madrid), España</span>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm);">
+              <span style="color: var(--gold); font-size: 1.5rem;">📱</span>
+              <a href="tel:660668812" style="color: var(--gold); text-decoration: none; font-weight: 600;">660 668 812</a>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm);">
+              <span style="color: var(--gold); font-size: 1.5rem;">📧</span>
+              <a href="mailto:PIZZASFRATELLIPAZZI@GMAIL.COM" style="color: var(--gold); text-decoration: none; font-weight: 600;">PIZZASFRATELLIPAZZI@GMAIL.COM</a>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm); text-align: center;">
+              <span style="color: var(--gold); font-size: 1.5rem;">🕐</span>
+              <span style="line-height: 1.4;">
+                Martes y Miércoles: 20:00 - 23:00<br>
+                Viernes, Sábados y Domingos: 20:00 - 23:00
+              </span>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm); font-size: 1rem; opacity: 0.7;">
+              <span style="color: var(--gold);">🏢</span>
+              <span>CIF: B16359283</span>
+            </div>
+          </div>
+          
+          <div style="margin-top: var(--space-xxl);">
+            <button class="btn btn-primary" onclick="FratelliPazzi.openWhatsApp()">
+              💬 Chatea con nosotros
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="auth-section fade-in">
+    <div class="section-inner">
+      <div style="text-align: center; max-width: 600px;">
+        <h2 class="section-title">Suscríbete a nuestro boletín</h2>
+        <p class="section-subtitle">
+          Recibe nuestras últimas ofertas y novedades directamente en tu correo.
+        </p>
+        <div style="display: flex; gap: var(--space-md); margin-top: var(--space-xl); flex-wrap: wrap; justify-content: center;">
+          <input 
+            type="email" 
+            placeholder="Tu email" 
+            id="newsletter-email"
+            class="form-input"
+            style="flex: 1; min-width: 250px;"
+            required
+          >
+          <button class="btn btn-primary" onclick="FratelliPazzi.suscribirse()">
+            Suscribirse
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <div class="whatsapp-float" onclick="FratelliPazzi.openWhatsApp()">
+    <div style="font-size: 1.5rem;">💬</div>
+    <div>
+      <div style="font-size: 0.875rem; line-height: 1.2;">¿Dudas?</div>
+      <div style="font-size: 0.75rem; opacity: 0.9; line-height: 1.2;">Chatea con nosotros</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Fratelli Pazzi. Todos los derechos reservados. | Auténtica cocina italiana en Madrid</p>
+  </footer>
+
+  <!-- LOGIN POPUP -->
+  <div class="auth-popup" id="loginPopup">
+    <div class="auth-popup-content">
+      <div class="auth-popup-header">
+        <h2>Iniciar Sesión</h2>
+        <button class="auth-popup-close" onclick="FratelliPazzi.closeLoginForm()">×</button>
+      </div>
+      <div class="auth-popup-body">
+        <form onsubmit="FratelliPazzi.handleLogin(event)">
+          <div class="form-group">
+            <input type="email" id="login-email" placeholder="Tu email" required class="form-input">
+          </div>
+          <div class="form-group">
+            <input type="password" id="login-password" placeholder="Tu contraseña" required class="form-input">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: var(--space-lg);">
+            INICIAR SESIÓN
+          </button>
+          <div class="auth-error" id="loginError">
+            <p>❌ Email o contraseña incorrectos</p>
+          </div>
+        </form>
+        <div style="text-align: center; margin-bottom: var(--space-lg);">
+          <a href="javascript:void(0)" onclick="FratelliPazzi.forgotPassword()" class="auth-link">¿Olvidaste tu contraseña?</a>
+        </div>
+        <p style="text-align: center; font-size: 0.875rem; color: rgba(251, 244, 232, 0.7);">
+          ¿No tienes cuenta? 
+          <a href="javascript:void(0)" onclick="FratelliPazzi.switchToRegister()" class="auth-link">Regístrate aquí</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER POPUP -->
+  <div class="auth-popup" id="registerPopup">
+    <div class="auth-popup-content">
+      <div class="auth-popup-header">
+        <h2>¡Únete a la Famiglia!</h2>
+        <button class="auth-popup-close" onclick="FratelliPazzi.closeRegisterForm()">×</button>
+      </div>
+      <div class="auth-popup-body">
+        <form onsubmit="FratelliPazzi.handleRegistration(event)">
+          <div class="form-group">
+            <input type="text" id="register-name" placeholder="Tu nombre completo" required class="form-input">
+          </div>
+          <div class="form-group">
+            <input type="email" id="register-email" placeholder="Tu email" required class="form-input">
+          </div>
+          <div class="form-group">
+            <input type="password" id="register-password" placeholder="Tu contraseña (mín. 6 caracteres)" required class="form-input">
+          </div>
+          <div class="form-group">
+            <input type="password" id="register-confirm-password" placeholder="Confirma tu contraseña" required class="form-input">
+          </div>
+          <div class="form-group">
+            <input type="tel" id="register-phone" placeholder="Tu teléfono (opcional)" class="form-input">
+          </div>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" id="register-offers" checked>
+              <span class="checkbox-visual"></span>
+              <span>Quiero recibir ofertas especiales por email</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="register-terms" required>
+              <span class="checkbox-visual"></span>
+              <span>Acepto los <a href="javascript:void(0)" onclick="FratelliPazzi.showTerms()" class="auth-link">términos y condiciones</a></span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary register-btn" style="width: 100%; margin-bottom: var(--space-lg);">
+            CREAR MI CUENTA
+          </button>
+          <div class="auth-error" id="register-error">
+            <p></p>
+          </div>
+        </form>
+        <p style="text-align: center; font-size: 0.875rem; color: rgba(251, 244, 232, 0.7);">
+          ¿Ya tienes cuenta? 
+          <a href="javascript:void(0)" onclick="FratelliPazzi.showLoginFormFromRegister()" class="auth-link">Inicia sesión</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  
+
+  <script type="module" src="assets/js/index.js"></script>
+  <script defer src="assets/js/index.js"></script>
+</body>
+</html>

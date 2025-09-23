@@ -1,0 +1,194 @@
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fratelli Pazzi - Pedido Mejorado</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap">
+    <!-- Firebase Integration -->
+    <script type="module" src="firebase-config.js"></script>
+    <link rel="stylesheet" href="assets/css/pedido.css">
+    <link rel="stylesheet" href="assets/css/pedido.css">
+</head>
+  <body>
+    <!-- HEADER FLOTANTE MODERNO -->
+    <div class="header-container" id="headerContainer">
+      <header>
+        <div class="header-content">
+          <div class="header-actions">
+            <a href="index.html" class="btn-volver" aria-label="Volver a la página principal">← Volver</a>
+          </div>
+          <h1>Fratelli Pazzi</h1>
+          <div class="filters-container">
+            <div class="search-container">
+              <input type="text" id="search-input" placeholder="Buscar productos..." aria-label="Buscar productos">
+              <button class="search-clear" id="search-clear" onclick="limpiarBusqueda()" aria-label="Limpiar búsqueda">×</button>
+            </div>
+            <button class="filter-btn" id="filter-all" onclick="filtrarPorPrecio('all')" aria-label="Mostrar todos los productos">Todos</button>
+            <button class="filter-btn" id="filter-normal" onclick="filtrarPorPrecio('normal')" aria-label="Mostrar pizzas normales">Pizzas Normales</button>
+            <button class="filter-btn" id="filter-premium" onclick="filtrarPorPrecio('premium')" aria-label="Mostrar pizzas premium">Pizzas Premium</button>
+            <button class="filter-btn favorites-btn" id="filter-favorites" onclick="filtrarFavoritos()" aria-label="Mostrar favoritos">♥ Favoritos</button>
+          </div>
+          <!-- Botón toggle para móvil integrado en el layout -->
+          <button class="menu-toggle" id="menu-toggle" onclick="toggleMenu()" style="display: none;" aria-label="Mostrar/ocultar menú">☰</button>
+        </div>
+      </header>
+    </div>
+
+    <div class="main-container">
+      <nav class="indice" id="nav-menu" role="navigation" aria-label="Navegación del menú">
+        <h3>Menú</h3>
+        <ul>
+          <li><a href="#entrantes">Entrantes</a></li>
+          <li><a href="#pizzas">Pizzas</a></li>
+          <li><a href="#calzones">Calzones</a></li>
+          <li><a href="#bebidas">Bebidas</a></li>
+          <li><a href="#helados">Helados</a></li>
+        </ul>
+      </nav>
+
+      <div class="content-main" role="main">
+        <!-- CUPONES -->
+        <div class="coupon-container">
+          <div class="coupon-title">¿Tienes un cupón de descuento?</div>
+          <div class="coupon-input">
+            <input type="text" id="coupon-code" placeholder="Introduce tu código" maxlength="20">
+            <button onclick="aplicarCupon()">Aplicar</button>
+          </div>
+        </div>
+
+        <!-- RESULTADOS DE BÚSQUEDA -->
+        <div id="search-results" class="search-results hidden">
+          <h2>Resultados de búsqueda</h2>
+          <div class="galeria" data-categoria="search" role="grid" aria-label="Resultados de búsqueda"></div>
+        </div>
+
+        <!-- SECCIONES NORMALES -->
+        <div id="normal-sections">
+          <section>
+            <h2 id="entrantes">Entrantes</h2>
+            <div class="galeria" data-categoria="entrantes" role="grid" aria-label="Productos de entrantes"></div>
+          </section>
+
+          <section>
+            <h2 id="pizzas">Pizzas</h2>
+            <div class="galeria" data-categoria="pizzas" role="grid" aria-label="Productos de pizzas"></div>
+          </section>
+
+          <section>
+            <h2 id="calzones">Calzones</h2>
+            <div class="galeria" data-categoria="calzones" role="grid" aria-label="Productos de calzones"></div>
+          </section>
+
+          <section>
+            <h2 id="bebidas">Bebidas</h2>
+            <div class="galeria" data-categoria="bebidas" role="grid" aria-label="Productos de bebidas"></div>
+          </section>
+
+          <section>
+            <h2 id="helados">Helados</h2>
+            <div class="galeria" data-categoria="helados" role="grid" aria-label="Productos de helados"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARRITO FLOTANTE -->
+    <button class="carrito-float-btn" onclick="abrirCarrito()" aria-label="Abrir carrito de compras">
+      <div class="carrito-items-count" id="carrito-items-count">0 productos</div>
+      <div id="total-carrito">0,00€</div>
+      <div class="carrito-badge" id="carrito-badge" aria-label="Número de productos en el carrito">0</div>
+    </button>
+
+    <!-- MODAL DEL CARRITO -->
+    <div class="carrito-modal" id="carrito-modal" role="dialog" aria-modal="true" aria-labelledby="carrito-title">
+      <div class="carrito-modal-content">
+        <div class="carrito-modal-header">
+          <button class="carrito-close" onclick="cerrarCarrito()" aria-label="Cerrar carrito">×</button>
+          <h2 id="carrito-title">🛒 Tu Carrito</h2>
+        </div>
+        <div class="carrito-modal-body" id="carrito-items" role="list">
+          <div class="carrito-vacio">
+            <h3>Tu carrito está vacío</h3>
+            <p>Añade algunos productos deliciosos para comenzar</p>
+            <div class="emoji">🍕</div>
+          </div>
+        </div>
+        <div class="carrito-modal-footer">
+          <div class="points-info">
+            <div class="points-info-text">
+              <span class="points-icon">⭐</span>
+              <span>Puntos disponibles:</span>
+            </div>
+            <span class="points-amount" id="available-points">0</span>
+          </div>
+
+          <div class="rewards-section">
+            <div class="rewards-title">Recompensas disponibles:</div>
+            <div class="available-rewards" id="available-rewards"></div>
+          </div>
+          
+          <div class="carrito-summary">
+            <div class="summary-row">
+              <span>Productos</span>
+              <span id="subtotal">0,00€</span>
+            </div>
+            <div class="summary-row discount hidden" id="discount-row">
+              <span>Descuento</span>
+              <span id="discount-amount">-0,00€</span>
+            </div>
+            <div class="summary-row rewards hidden" id="rewards-row">
+              <span>Recompensa aplicada</span>
+              <span id="rewards-amount">-0,00€</span>
+            </div>
+            <div class="summary-row">
+              <span>Envío</span>
+              <span id="envio">1,99€</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="total-final">0,00€</span>
+            </div>
+          </div>
+          <button class="carrito-btn-pagar" onclick="procederPago()" id="btn-pagar">
+            💳 Proceder al Pago
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE DETALLES DEL PRODUCTO -->
+    <div class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="product-modal-content">
+        <div class="product-modal-header">
+          <button class="product-modal-close" onclick="cerrarProductModal()" aria-label="Cerrar detalles del producto">×</button>
+          <img class="product-modal-image" id="product-modal-image" alt="">
+        </div>
+        <div class="product-modal-body">
+          <h2 class="product-modal-title" id="product-modal-title"></h2>
+          <div class="product-modal-price" id="product-modal-price"></div>
+          <div class="product-modal-description" id="product-modal-description"></div>
+          <div class="product-modal-details" id="product-modal-details"></div>
+          <div class="product-modal-actions">
+            <div class="quantity-selector">
+              <button onclick="cambiarCantidadModal(-1)">-</button>
+              <span id="modal-quantity">1</span>
+              <button onclick="cambiarCantidadModal(1)">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="agregarAlCarritoModal()" id="modal-add-btn">
+              🛒 Añadir al Carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIÓN -->
+    <div class="notification" id="notification" role="alert" aria-live="polite"></div>
+
+    
+  
+  <script src="assets/js/pedido.js" defer></script>
+  <script defer src="assets/js/pedido.js"></script>
+</body>
+  </html>

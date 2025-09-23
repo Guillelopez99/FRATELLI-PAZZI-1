@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=yes">
+  <title>Mis Recompensas - Fratelli Pazzi</title>
+  <meta name="description" content="Sistema de recompensas Fratelli Pazzi. Canjea tus puntos por pizzas gratis, bebidas y productos exclusivos.">
+  <meta name="keywords" content="recompensas, puntos, pizza gratis, fratelli pazzi, canjeo">
+  <meta property="og:title" content="Sistema de Recompensas - Fratelli Pazzi">
+  <meta property="og:description" content="Canjea tus puntos por increíbles recompensas en Fratelli Pazzi.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap">
+  
+  <link rel="stylesheet" href="assets/css/puntos.css">
+  <link rel="stylesheet" href="assets/css/puntos.css">
+</head>
+<body>
+  <!-- NOTIFICACIONES -->
+  <div class="notification-container" id="notificationContainer"></div>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+      <div class="confirmation-icon" id="confirmationIcon">🍕</div>
+      <h3 class="confirmation-title" id="confirmationTitle">¿Estás seguro?</h3>
+      <p class="confirmation-message" id="confirmationMessage">Esta acción no se puede deshacer.</p>
+      <div style="display: flex; gap: var(--space-md); justify-content: center; margin-top: var(--space-xl);">
+        <button class="btn btn-outline" id="confirmationCancel">Cancelar</button>
+        <button class="btn btn-primary" id="confirmationConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE PARA MÓVIL -->
+  <button class="mobile-header-toggle" id="mobileHeaderToggle" aria-label="Abrir/Cerrar menú">
+    ☰
+  </button>
+
+  <!-- OVERLAY PARA CERRAR HEADER EN MÓVIL -->
+  <div class="mobile-header-overlay" id="mobileHeaderOverlay"></div>
+
+  <!-- HEADER FLOTANTE -->
+  <div class="header-container" id="headerContainer">
+    <header>
+      <div class="header-content">
+        <a href="index.html" class="logo">Fratelli Pazzi</a>
+        <nav class="nav-main">
+          <a href="index.html#ofertas">Ofertas</a>
+          <a href="index.html#nuestras-pizzas">Pizzas</a>
+          <a href="index.html#calzones">Calzones</a>
+          <a href="pedido.html">Pedido</a>
+          <a href="puntos.html" class="active">Recompensas</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <div class="user-menu" id="userMenu">
+          <!-- Se llenará dinámicamente -->
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    <!-- HEADER DE LA PÁGINA -->
+    <div class="page-header">
+      <h1 class="page-title">🏆 Mis Recompensas</h1>
+      <p class="page-subtitle">
+        Canjea tus puntos por increíbles recompensas. Cada euro que gastas te da 10 puntos.
+      </p>
+    </div>
+
+    <!-- SECCIÓN DE PUNTOS ACTUALES -->
+    <div class="current-points-section">
+      <div class="points-display">
+        <span class="points-number" id="currentPoints">0</span>
+        <span class="points-label">Puntos Disponibles</span>
+      </div>
+      <p class="points-info">💡 <strong>Ganas 10 puntos por cada € gastado</strong></p>
+      
+      <div class="progress-section" id="progressSection">
+        <div class="next-reward" id="nextRewardText">Te faltan 300 puntos para tu próxima recompensa</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 / 300 puntos</div>
+      </div>
+    </div>
+
+    <!-- GRID DE RECOMPENSAS -->
+    <div class="rewards-grid" id="rewardsGrid">
+      <div class="reward-card locked" id="reward-bebida">
+        <img src="images/recompensas/bebida-gratis.png" alt="Bebida Gratis - Coca-Cola, Fanta o Agua" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Bebida Gratis</h3>
+        <p class="reward-description">Coca-Cola, Fanta o Agua</p>
+        <div class="reward-cost">300 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('bebida', 300)" disabled>
+          Faltan 300 puntos
+        </button>
+      </div>
+      
+      <div class="reward-card locked" id="reward-pizza">
+        <img src="images/recompensas/pizza-gratis.png" alt="Pizza Gratis - Cualquier pizza de nuestro menú" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Pizza Gratis</h3>
+        <p class="reward-description">Cualquier pizza de nuestro menú</p>
+        <div class="reward-cost">1000 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('pizza', 1000)" disabled>
+          Faltan 1000 puntos
+        </button>
+      </div>
+      
+      <div class="reward-card locked" id="reward-calzone">
+        <img src="images/recompensas/calzone-combo.png" alt="Calzone Gratis + Bebida" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Calzone Gratis</h3>
+        <p class="reward-description">Cualquier calzone + bebida</p>
+        <div class="reward-cost">1500 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('calzone', 1500)" disabled>
+          Faltan 1500 puntos
+        </button>
+      </div>
+      
+      <div class="reward-card locked" id="reward-combo">
+        <img src="images/recompensas/combo-completo.png" alt="Combo Completo - Pizza + 2 bebidas + postre" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Combo Completo</h3>
+        <p class="reward-description">Pizza + 2 bebidas + postre</p>
+        <div class="reward-cost">2500 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('combo', 2500)" disabled>
+          Faltan 2500 puntos
+        </button>
+      </div>
+      
+      <div class="reward-card locked" id="reward-camiseta">
+        <img src="images/recompensas/camiseta-fratelli.png" alt="Camiseta Fratelli - Edición limitada oficial" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Camiseta Fratelli</h3>
+        <p class="reward-description">Camiseta oficial edición limitada</p>
+        <div class="reward-cost">5000 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('camiseta', 5000)" disabled>
+          Faltan 5000 puntos
+        </button>
+      </div>
+      
+      <div class="reward-card locked" id="reward-cena">
+        <img src="images/recompensas/cena-romantica.png" alt="Cena Romántica para 2 - 2 pizzas + 2 bebidas + postre" class="reward-image" loading="lazy">
+        <h3 class="reward-name">Cena Romántica</h3>
+        <p class="reward-description">2 pizzas + 2 bebidas + postre para 2</p>
+        <div class="reward-cost">10000 puntos</div>
+        <button class="btn reward-btn btn-disabled" onclick="redeemReward('cena', 10000)" disabled>
+          Faltan 10000 puntos
+        </button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN INFORMATIVA -->
+    <div class="info-section">
+      <h3>🎯 ¡Sigue pidiendo y acumula más puntos!</h3>
+      <p><strong>Los puntos no caducan</strong> y se acumulan automáticamente con cada pedido.</p>
+      <p>Una vez canjeada una recompensa, contacta con nosotros para reclamar tu premio.</p>
+      <p>📞 Teléfono: 660 668 812 | 💬 WhatsApp disponible</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Fratelli Pazzi. Todos los derechos reservados. | Sistema de Recompensas</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  
+
+  <script type="module" src="assets/js/puntos.js"></script>
+  <script defer src="assets/js/puntos.js"></script>
+</body>
+</html>
